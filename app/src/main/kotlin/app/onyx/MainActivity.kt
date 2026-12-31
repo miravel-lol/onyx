@@ -16,6 +16,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import app.onyx.plugin.*
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private val OnyxColors = darkColorScheme(
     primary = Color(0xFFB7A6FF),
@@ -57,6 +59,13 @@ private fun PluginCenter(manager: PluginManager, read: (Uri) -> PluginPackage) {
 
     Column(Modifier.safeDrawingPadding().padding(16.dp), Arrangement.spacedBy(12.dp)) {
         Text("Plugin Center", style = MaterialTheme.typography.headlineMedium)
+        val tdlib by produceState("TDLib: проверка…") {
+            value = withContext(Dispatchers.IO) {
+                runCatching { "TDLib ${tdlibVersion()}. Вход в Telegram ещё не сделан" }
+                    .getOrElse { "TDLib не загрузился" }
+            }
+        }
+        Text(tdlib, style = MaterialTheme.typography.bodySmall)
         Button(onClick = { picker.launch(arrayOf("*/*")) }) { Text("Установить из файла") }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         if (plugins.isEmpty()) Text("Расширений пока нет")

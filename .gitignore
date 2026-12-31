@@ -3,3 +3,5 @@ build/
 local.properties
 *.jks
 *.apk
+tdlib/src/main/java/
+tdlib/src/main/jniLibs/

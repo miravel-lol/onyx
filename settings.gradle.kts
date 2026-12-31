@@ -5,4 +5,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "onyx"
-include(":app", ":core")
+include(":app", ":core", ":tdlib")
